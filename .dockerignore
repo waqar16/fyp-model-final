@@ -1,0 +1,13 @@
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+data/
+models/
+Database_of_Images/
+Test_database/
+face_recognition_model.ipynb
+tests/
+.env

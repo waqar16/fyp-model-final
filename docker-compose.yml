@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: find2gether-api
+    ports:
+      - "5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/find2gether.db}
+      JWT_SECRET: ${JWT_SECRET:-dev-change-this-secret-in-production-find2gether-2026}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5000}
+      UPLOAD_DIR: /app/data/uploads
+      AI_MIN_SIMILARITY: ${AI_MIN_SIMILARITY:-0.30}
+      AI_MAX_MATCHES: ${AI_MAX_MATCHES:-4}
+    volumes:
+      # Persist SQLite DB and uploaded case images across restarts
+      - ./data:/app/data
+      # Cache InsightFace buffalo_l ONNX weights so they download only once
+      - ./models:/app/models
+    restart: unless-stopped
